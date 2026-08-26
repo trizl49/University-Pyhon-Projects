@@ -9,6 +9,8 @@ class Act:
     confirmed: bool
 
 
+### TEST DATA ###
+
 def acts():
     return [
     Act("The Midnight Tacos", "Main", "music", 45, True),
@@ -41,6 +43,160 @@ def format_act(act):
     )
 
 
+### DISPLAY ALL ACTS ###
+
+def display_all_acts(acts):
+    if len(acts) == 0:
+        print("There are no acts to display.")
+        return
+
+    count = 1
+    
+    for act in acts:
+        print(str(count) + ". " + format_act(act))
+        count = count + 1
+
+
+### ADDING NEW ACTS ###
+
+def add_new_act(acts):
+    name = input("Enter the act name: ")
+    stage = input("Enter the stage name: ")
+    category = input("Enter the act category: ")
+    minutes = int(input("Enter the act duration in minutes: "))
+    confirmed = is_confirmed("Is the act confirmed? (y/n): ") == "y"
+
+    acts.append(Act(name, stage, category, minutes, confirmed))
+    print("Act added.")
+
+
+### CONFIRMING ACTS ###
+
+def mark_act_as_confirmed(acts):
+    name = input("Enter the act name to confirm: ")
+    index = find_act_index_by_name(acts, name)
+
+    if index is None:
+        print("No act with that name was found.")
+        return
+
+    if acts[index].confirmed:
+        print("That act is already confirmed.")
+        return
+
+    acts[index].confirmed = True
+    print("Act marked as confirmed.")
+
+
+def is_confirmed(prompt):
+    response = input(prompt).strip().lower()
+
+    while response != "y" and response != "n":
+        print("Please answer with y or n.")
+        response = input(prompt).strip().lower()
+
+    if response == "y":
+        return True
+
+    return False
+
+
+### SEARCHING ACTS ###
+
+def find_act_index_by_name(acts, name):
+    index = 0
+
+    for act in acts:
+        if act.name.lower() == name.lower():
+            return index
+        index = index + 1
+
+    return None
+
+
+def find_acts_for_stage(acts, stage):
+    matches = []
+    stage_text = stage.lower()
+
+    for act in acts:
+        if act.stage.lower() == stage_text:
+            matches.append(act)
+
+    return matches
+
+
+def display_acts_for_stage(acts, stage):
+    matches = find_acts_for_stage(acts, stage)
+
+    if len(matches) == 0:
+        print("No acts were found for stage:", stage)
+        return
+
+    print("Acts for stage:", stage)
+    count = 1
+
+    for act in matches:
+        print(str(count) + ". " + format_act(act))
+        count = count + 1
+
+
+#### SUMMARY MESSAGE ###
+
+def print_summary(acts):
+    total_minutes = total_scheduled_minutes(acts)
+    pending_minutes = unconfirmed_minutes(acts)
+    confirmed_count = count_confirmed_acts(acts)
+
+    print("Festival summary")
+    print("Total scheduled minutes:", total_minutes)
+    print("Unconfirmed minutes:", pending_minutes)
+    print("Confirmed acts:", confirmed_count)
+    print("Readiness:", readiness_message(pending_minutes))
+
+
+### SUMMARY COMPONENTS ###
+
+def total_scheduled_minutes(acts):
+    total = 0
+
+    for act in acts:
+        total = total + act.minutes
+
+    return total
+
+
+def unconfirmed_minutes(acts):
+    total = 0
+
+    for act in acts:
+        if not act.confirmed:
+            total = total + act.minutes
+
+    return total
+
+
+def count_confirmed_acts(acts):
+    count = 0
+
+    for act in acts:
+        if act.confirmed:
+            count = count + 1
+
+    return count
+
+
+def readiness_message(unconfirmed_total):
+    if unconfirmed_total == 0:
+        return "Festival line-up is confirmed."
+    if unconfirmed_total <= 60:
+        return "Almost ready."
+    if unconfirmed_total <= 180:
+        return "Several acts still need confirmation."
+    return "Line-up needs urgent attention."
+
+
+### MENU STUFF ###
+
 def main():
     act = acts()
     choice = ""
@@ -56,12 +212,12 @@ def main():
         elif choice == "3":
             mark_act_as_confirmed(act)
         elif choice == "4":
-            stage = get_non_empty_text("Enter the stage name: ")
+            stage = input("Enter the stage name: ")
             display_acts_for_stage(act, stage)
         elif choice == "5":
             print_summary(act)
-        elif choice == "6":
-            run_tests()
+        #elif choice == "6":
+            #run_tests()
         elif choice == "7":
             print("Goodbye")
         else:
