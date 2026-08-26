@@ -1,0 +1,8 @@
+Problem context: farm management
+Format: CSV
+Filename: farm__list.csv
+Fields: categoery, species, amount
+Field rules: amount should be a whole number
+Example valid record: animal, cow , 2
+Processing question: calculate the total amount for each category
+Invalid-data rule:skip incomplete rows and report invalid amounts

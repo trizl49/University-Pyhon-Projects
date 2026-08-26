@@ -1,0 +1,116 @@
+Assessment overview
+
+    In this individual assignment, you will design, implement, test, and briefly explain a small Python program for planning a pop-up community festival. The task applies the foundational programming concepts developed in the first six weeks of KIT101.
+
+What you must submit
+
+    A design diagram submitted in your Week 6 tutorial.
+    A Python program addressing the problem specification below.
+    A recorded presentation of up to 3 minutes discussing your development experience.
+
+Submission files
+
+    student_id_assignment1_design as a PDF, image, or PowerPoint file, as directed by your tutor.
+    Your Python source files in a single folder or zip file.
+    student_id_assignment1_presentation.mp4
+
+Problem specification
+
+Create a console-based Python program called Pop-Up Festival Planner. The program helps a festival organiser plan a small line-up of performers across several stages.
+
+The organiser needs to record acts, mark whether each act has confirmed, and view simple summaries that help them balance the event.
+Act data
+
+Your program must store multiple festival acts. Each act must store at least:
+
+    an act name, such as "The Midnight Tacos"
+    a stage name, such as "Main", "Garden", or "Acoustic"
+    a category, such as "music", "comedy", "dance", or "talk"
+    an estimated performance length in minutes
+    whether the act has confirmed
+
+You may use a list of dictionaries, a dictionary of lists, a list of dataclass values, or another compound structure that is reasonable for the problem. Dataclasses are optional. A clear dictionary-based solution can receive full marks. You must be able to explain your choice.
+Required program behaviour
+
+Your program must allow the user to:
+
+    View all acts in a readable format.
+    Add a new act.
+    Mark an existing act as confirmed.
+    View only the acts for one stage.
+    View a festival summary showing:
+        the total scheduled minutes for all acts
+        the scheduled minutes that are still unconfirmed
+        how many acts are confirmed
+        a simple readiness message based on the unconfirmed minutes
+    Quit the program.
+
+Readiness message
+
+Your summary must include a message using these rules:
+
+    0 unconfirmed minutes: Festival line-up is confirmed.
+    1 to 60 unconfirmed minutes: Almost ready.
+    61 to 180 unconfirmed minutes: Several acts still need confirmation.
+    More than 180 unconfirmed minutes: Line-up needs urgent attention.
+
+Starter data
+
+    Your program should begin with at least four example acts so the marker can run the program immediately without entering data first.
+
+    The example below uses dictionaries. If you use dataclasses, create equivalent starter data using your dataclass instead.
+
+    acts = [
+        {"name": "The Midnight Tacos", "stage": "Main", "category": "music", "minutes": 45, "confirmed": True},
+        {"name": "Laser Koala", "stage": "Garden", "category": "dance", "minutes": 30, "confirmed": False},
+        {"name": "Quiet Volcano", "stage": "Acoustic", "category": "music", "minutes": 40, "confirmed": True},
+        {"name": "Jokes About Bread", "stage": "Main", "category": "comedy", "minutes": 25, "confirmed": False}
+    ]
+
+Program scope and requirements
+
+    This problem is larger than a single-function program. The module boundaries, function boundaries, and data flow are part of what you are being assessed on.
+    Your design should make the program easier to understand, test, and maintain. Be prepared to explain your choices in your design diagram and presentation.
+
+Your Python program must:
+
+    Use meaningful variable, function, and module names.
+    Use main() as the program entry point.
+    Use modules where they improve the structure of your solution.
+    Apply functional decomposition appropriately.
+    Use a compound data structure to store the acts.
+    Use either dictionaries or dataclasses for individual act records.
+    Use loops and conditionals appropriately.
+    Handle expected user input sensibly.
+    Include useful comments where they clarify the design or logic.
+    Run without syntax errors.
+
+Your program must not use:
+
+    file input or output
+    external packages
+    classes, except simple dataclasses as introduced in Week 6
+    web APIs
+    features not covered in the first six weeks unless your tutor has approved them
+
+
+Testing requirements
+
+Testing is an important part of this assignment. Your submission must include simple test functions and a basic way to run them as described in the self-study modules and tutorials.
+
+Your tests should show that you checked important program behaviour, including normal cases and at least some boundary or unusual cases. At least one test or testing note should connect to an error you found and fixed during development.
+
+Your testing approach must include:
+
+    named test functions beginning with test_
+    a simple test harness, such as one or more run_tests() functions
+    enough test output for a marker to see what passed or failed
+
+Place your tests where they make sense for your module design. Your program should make it clear how the marker can run the tests and how the marker can run the normal program.
+
+Assessment criteria
+
+Assessment criteria Assessment criteria 	Measures Intended Learning Outcome
+Criterion 1 	Applies structured programming, functional decomposition, and modular design to produce a clear solution design. 	ILO2
+Criterion 2 	Implements a functioning program that uses appropriate programming constructs and data structures to address the set problem. 	ILO2, ILO3
+Criterion 3 	Develops and applies appropriate test cases, and identifies and corrects errors in program behaviour. 	ILO1, ILO4

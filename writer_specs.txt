@@ -1,0 +1,12 @@
+File specification
+Problem context: Racing info displayer
+Format: CSV
+Filename: race_time.csv
+Fields:
+    rider
+    time
+    track_length
+Field rules: time must be in seconds and track_length must be in metres
+Example valid record: 
+Processing question: display the time and track_length for each rider
+Invalid-data rule: skip incomplete rows and invalid amounts
