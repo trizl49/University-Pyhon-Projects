@@ -1,94 +1,94 @@
 from dataclasses import dataclass
 
 
-# @dataclass
-# class Act:
-#     name: str
-#     stage: str
-#     category: str
-#     minutes: int
-#     confirmed: bool
+@dataclass
+class Act:
+    name: str
+    stage: str
+    category: str
+    minutes: int
+    confirmed: bool
 
 
-# def acts():
-#     return [
-#     Act("The Midnight Tacos", "Main", "music", 45, True),
-#     Act("Laser Koala", "Garden", "dance", 30, False),
-#     Act("Quiet Volcano", "Acoustic", "music", 40, True),
-#     Act("Jokes About Bread", "Main", "comedy", 25, False),
-#     ]
+def acts():
+    return [
+    Act("The Midnight Tacos", "Main", "music", 45, True),
+    Act("Laser Koala", "Garden", "dance", 30, False),
+    Act("Quiet Volcano", "Acoustic", "music", 40, True),
+    Act("Jokes About Bread", "Main", "comedy", 25, False),
+    ]
 
 
-# def print_menu():
-#     print()
-#     print("Pop-Up Festival Planner")
-#     print("1. View all acts")
-#     print("2. Add a new act")
-#     print("3. Mark an act as confirmed")
-#     print("4. View acts for one stage")
-#     print("5. View festival summary")
-#     print("6. Run tests")
-#     print("7. Quit")
+def print_menu():
+    print()
+    print("Pop-Up Festival Planner")
+    print("1. View all acts")
+    print("2. Add a new act")
+    print("3. Mark an act as confirmed")
+    print("4. View acts for one stage")
+    print("5. View festival summary")
+    print("6. Run tests")
+    print("7. Quit")
 
 
-# def format_act(act):
-#     status_text = "confirmed" if act.confirmed else "unconfirmed"
-#     return (
-#         act.name
-#         + " | Stage: " + act.stage
-#         + " | Category: " + act.category
-#         + " | " + str(act.minutes) + " minutes"
-#         + " | " + status_text
-#     )
+def format_act(act):
+    status_text = "confirmed" if act.confirmed else "unconfirmed"
+    return (
+        act.name
+        + " | Stage: " + act.stage
+        + " | Category: " + act.category
+        + " | " + str(act.minutes) + " minutes"
+        + " | " + status_text
+    )
 
 
-# def display_all_acts(acts):
-#     if len(acts) == 0:
-#         print("There are no acts to display.")
-#         return
+def display_all_acts(acts):
+    if len(acts) == 0:
+        print("There are no acts to display.")
+        return
 
-#     count = 1
+    count = 1
 
-#     for act in acts:
-#         print(str(count) + ". " + format_act(act))
-#         count = count + 1
-
-
-# def find_acts_for_stage(acts, stage):
-#     matches = []
-#     stage_text = stage.lower()
-
-#     for act in acts:
-#         if act.stage.lower() == stage_text:
-#             matches.append(act)
-
-#     return matches
+    for act in acts:
+        print(str(count) + ". " + format_act(act))
+        count = count + 1
 
 
-# def display_acts_for_stage(acts, stage):
-#     matches = find_acts_for_stage(acts, stage)
+def find_acts_for_stage(acts, stage):
+    matches = []
+    stage_text = stage.lower()
 
-#     if len(matches) == 0:
-#         print("No acts were found for stage:", stage)
-#         return
+    for act in acts:
+        if act.stage.lower() == stage_text:
+            matches.append(act)
 
-#     print("Acts for stage:", stage)
-#     count = 1
-
-#     for act in matches:
-#         print(str(count) + ". " + format_act(act))
-#         count = count + 1
+    return matches
 
 
-# def find_act_index_by_name(acts, name):
-#     index = 0
+def display_acts_for_stage(acts, stage):
+    matches = find_acts_for_stage(acts, stage)
 
-#     for act in acts:
-#         if act.name.lower() == name.lower():
-#             return index
-#         index = index + 1
+    if len(matches) == 0:
+        print("No acts were found for stage:", stage)
+        return
 
-#     return None
+    print("Acts for stage:", stage)
+    count = 1
+
+    for act in matches:
+        print(str(count) + ". " + format_act(act))
+        count = count + 1
+
+
+def find_act_index_by_name(acts, name):
+    index = 0
+
+    for act in acts:
+        if act.name.lower() == name.lower():
+            return index
+        index = index + 1
+
+    return None
 
 
 def get_non_empty_text(prompt):
@@ -140,71 +140,71 @@ def add_new_act(acts):
     print("Act added.")
 
 
-# def mark_act_as_confirmed(acts):
-#     name = get_non_empty_text("Enter the act name to confirm: ")
-#     index = find_act_index_by_name(acts, name)
+def mark_act_as_confirmed(acts):
+    name = get_non_empty_text("Enter the act name to confirm: ")
+    index = find_act_index_by_name(acts, name)
 
-#     if index is None:
-#         print("No act with that name was found.")
-#         return
+    if index is None:
+        print("No act with that name was found.")
+        return
 
-#     if acts[index].confirmed:
-#         print("That act is already confirmed.")
-#         return
+    if acts[index].confirmed:
+        print("That act is already confirmed.")
+        return
 
-#     acts[index].confirmed = True
-#     print("Act marked as confirmed.")
-
-
-# def total_scheduled_minutes(acts):
-#     total = 0
-
-#     for act in acts:
-#         total = total + act.minutes
-
-#     return total
+    acts[index].confirmed = True
+    print("Act marked as confirmed.")
 
 
-# def unconfirmed_minutes(acts):
-#     total = 0
+def total_scheduled_minutes(acts):
+    total = 0
 
-#     for act in acts:
-#         if not act.confirmed:
-#             total = total + act.minutes
+    for act in acts:
+        total = total + act.minutes
 
-#     return total
-
-
-# def count_confirmed_acts(acts):
-#     count = 0
-
-#     for act in acts:
-#         if act.confirmed:
-#             count = count + 1
-
-#     return count
+    return total
 
 
-# def readiness_message(unconfirmed_total):
-#     if unconfirmed_total == 0:
-#         return "Festival line-up is confirmed."
-#     if unconfirmed_total <= 60:
-#         return "Almost ready."
-#     if unconfirmed_total <= 180:
-#         return "Several acts still need confirmation."
-#     return "Line-up needs urgent attention."
+def unconfirmed_minutes(acts):
+    total = 0
+
+    for act in acts:
+        if not act.confirmed:
+            total = total + act.minutes
+
+    return total
 
 
-# def print_summary(acts):
-#     total_minutes = total_scheduled_minutes(acts)
-#     pending_minutes = unconfirmed_minutes(acts)
-#     confirmed_count = count_confirmed_acts(acts)
+def count_confirmed_acts(acts):
+    count = 0
 
-#     print("Festival summary")
-#     print("Total scheduled minutes:", total_minutes)
-#     print("Unconfirmed minutes:", pending_minutes)
-#     print("Confirmed acts:", confirmed_count)
-#     print("Readiness:", readiness_message(pending_minutes))
+    for act in acts:
+        if act.confirmed:
+            count = count + 1
+
+    return count
+
+
+def readiness_message(unconfirmed_total):
+    if unconfirmed_total == 0:
+        return "Festival line-up is confirmed."
+    if unconfirmed_total <= 60:
+        return "Almost ready."
+    if unconfirmed_total <= 180:
+        return "Several acts still need confirmation."
+    return "Line-up needs urgent attention."
+
+
+def print_summary(acts):
+    total_minutes = total_scheduled_minutes(acts)
+    pending_minutes = unconfirmed_minutes(acts)
+    confirmed_count = count_confirmed_acts(acts)
+
+    print("Festival summary")
+    print("Total scheduled minutes:", total_minutes)
+    print("Unconfirmed minutes:", pending_minutes)
+    print("Confirmed acts:", confirmed_count)
+    print("Readiness:", readiness_message(pending_minutes))
 
 
 def check_equal(description, actual, expected):

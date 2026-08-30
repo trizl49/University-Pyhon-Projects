@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 
+
 @dataclass
 class Act:
     name: str
@@ -33,7 +34,11 @@ def print_menu():
 
 
 def format_act(act):
-    status_text = "confirmed" if act.confirmed else "unconfirmed"
+    if act.confirmed:
+        status_text = "confirmed"
+    else:
+        status_text = "unconfirmed"
+
     return (
         act.name
         + " | Stage: " + act.stage
@@ -46,7 +51,7 @@ def format_act(act):
 ### DISPLAY ALL ACTS ###
 
 def display_all_acts(acts):
-    if len(acts) == 0:
+    if acts == 0:
         print("There are no acts to display.")
         return
 
@@ -128,7 +133,7 @@ def find_acts_for_stage(acts, stage):
 def display_acts_for_stage(acts, stage):
     matches = find_acts_for_stage(acts, stage)
 
-    if len(matches) == 0:
+    if matches == 0:
         print("No acts were found for stage:", stage)
         return
 
