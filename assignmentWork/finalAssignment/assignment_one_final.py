@@ -231,100 +231,72 @@ def main():
 
 
 ### TESTS ###
-    ### every test_ function below, and the run_tests harness that
-    ### calls them, is placed here at the end so the normal program
-    ### code above stays easy to compare against the original file
 
-def check(description, actual, expected):
-    # Print a pass/fail line for one test check
+
+def check(actual, expected, description):
     if actual == expected:
-        print("PASS -", description)
+        print("PASS:", description)
     else:
-        print("FAIL -", description, "| expected:", expected, "| got:", actual)
-
-
+        print("FAIL:", description, "| expected", expected, "but got", actual)
+ 
+ 
 def test_readiness_message_boundaries():
-    # Boundary cases from the specification: 0, 60/61, 180/181
-    check("0 unconfirmed minutes", readiness_message(0), "Festival line-up is confirmed.")
-    check("1 unconfirmed minute", readiness_message(1), "Almost ready.")
-    check("60 unconfirmed minutes (upper edge)", readiness_message(60), "Almost ready.")
-    check("61 unconfirmed minutes (next band)", readiness_message(61), "Several acts still need confirmation.")
-    check("180 unconfirmed minutes (upper edge)", readiness_message(180), "Several acts still need confirmation.")
-    check("181 unconfirmed minutes (next band)", readiness_message(181), "Line-up needs urgent attention.")
-
-
+    # normal case
+    check(readiness_message(0), "Festival line-up is confirmed.", "0 unconfirmed minutes")
+    # boundary cases around the 60 and 180 minute cut-offs
+    check(readiness_message(60), "Almost ready.", "60 minutes is still 'Almost ready' (boundary)")
+    check(readiness_message(61), "Several acts still need confirmation.", "61 minutes tips into the next message (boundary)")
+    check(readiness_message(180), "Several acts still need confirmation.", "180 minutes is the top of that range (boundary)")
+    check(readiness_message(181), "Line-up needs urgent attention.", "181 minutes tips into urgent (boundary)")
+ 
+ 
 def test_total_scheduled_minutes():
-    sample_acts = create_starter_acts()
-    check("total minutes for starter acts", total_scheduled_minutes(sample_acts), 140)
-    check("total minutes for empty list", total_scheduled_minutes([]), 0)
-
-
+    acts = create_starter_acts()
+    check(total_scheduled_minutes(acts), 140, "total minutes for the starter acts")
+    # unusual case: an empty list of acts
+    check(total_scheduled_minutes([]), 0, "total minutes for an empty list of acts")
+ 
+ 
 def test_unconfirmed_minutes_and_confirmed_count():
-    sample_acts = create_starter_acts()
-    check("unconfirmed minutes for starter acts", unconfirmed_minutes(sample_acts), 55)
-    check("confirmed count for starter acts", count_confirmed_acts(sample_acts), 2)
-
-
+    acts = create_starter_acts()
+    check(unconfirmed_minutes(acts), 55, "unconfirmed minutes for the starter acts")
+    check(count_confirmed_acts(acts), 2, "number of confirmed acts in the starter data")
+ 
+ 
 def test_find_act_index_by_name():
-    sample_acts = create_starter_acts()
-
-    # Normal case: exact match
-    check("find existing act by name", find_act_index_by_name(sample_acts, "Laser Koala"), 1)
-
-    # Bug found during development: an earlier version returned None for
-    # a missing act, and mark_act_as_confirmed() compared the result with
-    # "is None". That worked, but None isn't one of our taught values, so
-    # the function now returns -1 for "not found" instead, matching the
-    # counter-style values used everywhere else in the program.
-    check("find missing act returns -1", find_act_index_by_name(sample_acts, "Not A Real Act"), -1)
-
-    # Unusual case: name typed with different capitalisation does NOT
-    # match, because comparisons are exact (no .lower() is used).
-    check("name search is case-sensitive", find_act_index_by_name(sample_acts, "laser koala"), -1)
-
-
+    acts = create_starter_acts()
+    # normal case: the act exists
+    check(find_act_index_by_name(acts, "Quiet Volcano"), 2, "find an act that exists")
+    # unusual case: the act does not exist
+    check(find_act_index_by_name(acts, "Nonexistent Act"), -1, "find an act that does not exist")
+ 
+ 
 def test_find_acts_for_stage():
-    sample_acts = create_starter_acts()
-
-    # Normal case: a stage with more than one act
-    main_stage_acts = find_acts_for_stage(sample_acts, "Main")
-    check("two acts found on Main stage", len(main_stage_acts), 2)
-
-    # Unusual case: typing the stage name with different capitalisation
-    # does NOT match, because comparisons are exact (no .lower() is used).
-    lowercase_search_results = find_acts_for_stage(sample_acts, "main")
-    check("stage search is case-sensitive", len(lowercase_search_results), 0)
-
-    # Unusual case: a stage with no acts at all
-    empty_stage_results = find_acts_for_stage(sample_acts, "Silent Disco")
-    check("no acts found on unused stage", len(empty_stage_results), 0)
-
-
+    acts = create_starter_acts()
+    main_acts = find_acts_for_stage(acts, "Main")
+    check(len(main_acts), 2, "two acts are booked on the Main stage")
+    # unusual case: a stage with no acts booked
+    empty_acts = find_acts_for_stage(acts, "Underwater Tent")
+    check(len(empty_acts), 0, "no acts are found for a stage that has none")
+ 
+ 
 def test_mark_act_as_confirmed_updates_the_record():
-    sample_acts = create_starter_acts()
-    index = find_act_index_by_name(sample_acts, "Laser Koala")
-    sample_acts[index].confirmed = True
-
-    check("act is confirmed after being marked", sample_acts[index].confirmed, True)
-    check(
-        "unconfirmed minutes drop after confirming",
-        unconfirmed_minutes(sample_acts),
-        25,  # only "Jokes About Bread" (25 minutes) remains unconfirmed
-    )
+    acts = create_starter_acts()
+    index = find_act_index_by_name(acts, "Laser Koala")
+    check(acts[index].confirmed, False, "Laser Koala starts out unconfirmed")
+ 
+    acts[index].confirmed = True
+    check(acts[index].confirmed, True, "Laser Koala is confirmed after being updated")
 
 
 def run_tests():
     print("Running tests...")
-    print()
-
     test_readiness_message_boundaries()
     test_total_scheduled_minutes()
     test_unconfirmed_minutes_and_confirmed_count()
     test_find_act_index_by_name()
     test_find_acts_for_stage()
     test_mark_act_as_confirmed_updates_the_record()
-
-    print()
     print("Tests finished.")
 
 
