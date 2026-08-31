@@ -7,14 +7,15 @@ def rename_drafts(folder, dry_run):
         return
 
     for file_path in folder.glob("*_draft.txt"):
+        dry_run = False
         new_name = file_path.name.replace("_draft.txt", "_final.txt")
         new_file = folder / new_name
 
         if dry_run:
-            # TODO: Print the old and new filename.
+            print("Files to change to _final.txt:", file_path.name)
             pass
         else:
-            # TODO: Rename file_path to new_file.
+            file_path.rename(new_file)
             pass
 
 
