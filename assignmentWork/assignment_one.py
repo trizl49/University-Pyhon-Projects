@@ -79,6 +79,13 @@ def format_act(act):
 
 ### CONFIRMING ACTS ###
 
+def mark_act_as_confirmed(acts):
+    name = input("Enter the act name to confirm: ")
+    success, message = confirm_act(acts, name)
+    print(message)
+    return success
+
+
 def confirm_act(acts, name):
     index = find_act_index_by_name(acts, name)
 
@@ -90,13 +97,6 @@ def confirm_act(acts, name):
 
     acts[index].confirmed = True
     return True, "Act marked as confirmed."
-
-
-def mark_act_as_confirmed(acts):
-    name = input("Enter the act name to confirm: ")
-    success, message = confirm_act(acts, name)
-    print(message)
-    return success
 
 
 def is_confirmed(prompt):
@@ -122,16 +122,6 @@ def find_act_index_by_name(acts, name):
     return -1
 
 
-def find_acts_for_stage(acts, stage):
-    matches = []
-
-    for act in acts:
-        if act.stage == stage:
-            matches.append(act)
-
-    return matches
-
-
 def display_acts_for_stage(acts, stage):
     matches = find_acts_for_stage(acts, stage)
 
@@ -145,6 +135,17 @@ def display_acts_for_stage(acts, stage):
     for act in matches:
         print(str(count) + ". " + format_act(act))
         count = count + 1
+
+
+def find_acts_for_stage(acts, stage):
+    matches = []
+
+    for act in acts:
+        if act.stage == stage:
+            matches.append(act)
+
+    return matches
+
 
 
 #### SUMMARY MESSAGE ###
@@ -242,10 +243,10 @@ def check(actual, expected, description):
 
 def test_readiness_message_boundaries():
     check(readiness_message(0), "Festival line-up is confirmed.", "0 unconfirmed minutes")
-    check(readiness_message(60), "Almost ready.", "60 minutes is still 'Almost ready' (boundary)")
-    check(readiness_message(61), "Several acts still need confirmation.", "61 minutes tips into the next message (boundary)")
-    check(readiness_message(180), "Several acts still need confirmation.", "180 minutes is the top of that range (boundary)")
-    check(readiness_message(181), "Line-up needs urgent attention.", "181 minutes tips into urgent (boundary)")
+    check(readiness_message(60), "Almost ready.", "60 minutes is still 'Almost ready'")
+    check(readiness_message(61), "Several acts still need confirmation.", "61 minutes tips into the next message")
+    check(readiness_message(180), "Several acts still need confirmation.", "180 minutes is the top of that range")
+    check(readiness_message(181), "Line-up needs urgent attention.", "181 minutes tips into urgent")
 
 
 def test_total_scheduled_minutes():
