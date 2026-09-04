@@ -196,9 +196,9 @@ def count_confirmed_acts(acts):
 def readiness_message(unconfirmed_total):
     if unconfirmed_total == 0:
         return "Festival line-up is confirmed."
-    if unconfirmed_total == 60:
+    if unconfirmed_total <= 60:
         return "Almost ready."
-    if unconfirmed_total == 180:
+    if unconfirmed_total <= 180:
         return "Several acts still need confirmation."
     return "Line-up needs urgent attention."
 
