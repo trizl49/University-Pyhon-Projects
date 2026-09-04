@@ -10,9 +10,9 @@ class Act:
     confirmed: bool
 
 
-### TEST DATA ###
+# test data taken from mylo
 
-def create_starter_acts():
+def starter_acts():
     return [
         Act("The Midnight Tacos", "Main", "music", 45, True),
         Act("Laser Koala", "Garden", "dance", 30, False),
@@ -21,7 +21,7 @@ def create_starter_acts():
     ]
 
 
-### MENU DISPLAY ###
+# the menu
 
 def print_menu():
     print()
@@ -35,7 +35,7 @@ def print_menu():
     print("7. Quit")
 
 
-### DISPLAY ALL ACTS ###
+# display the acts
 
 def display_all_acts(acts):
     if not acts:
@@ -49,7 +49,7 @@ def display_all_acts(acts):
         count = count + 1
 
 
-### ADDING NEW ACTS ###
+# act management
 
 def add_new_act(acts):
     name = input("Enter the act name: ")
@@ -77,7 +77,7 @@ def format_act(act):
     )
 
 
-### CONFIRMING ACTS ###
+# confirmation stuff
 
 def mark_act_as_confirmed(acts):
     name = input("Enter the act name to confirm: ")
@@ -109,7 +109,7 @@ def is_confirmed(prompt):
     return response == "y"
 
 
-### SEARCHING ACTS ###
+# searching different acts
 
 def find_act_index_by_name(acts, name):
     index = 0
@@ -148,7 +148,7 @@ def find_acts_for_stage(acts, stage):
 
 
 
-#### SUMMARY MESSAGE ###
+# summary message
 
 def print_summary(acts):
     total_minutes = total_scheduled_minutes(acts)
@@ -162,7 +162,7 @@ def print_summary(acts):
     print("Readiness:", readiness_message(pending_minutes))
 
 
-### SUMMARY COMPONENTS ###
+# bits for the summary message
 
 def total_scheduled_minutes(acts):
     total = 0
@@ -203,10 +203,10 @@ def readiness_message(unconfirmed_total):
     return "Line-up needs urgent attention."
 
 
-### MENU STUFF ###
+# all menu stuff
 
 def main():
-    festival_acts = create_starter_acts()
+    festival_acts = starter_acts()
     choice = ""
 
     while choice != "7":
@@ -232,7 +232,7 @@ def main():
             print("Please choose 1, 2, 3, 4, 5, 6, or 7.")
 
 
-### TESTS ###
+# tests for everything (i think)
 
 def check(actual, expected, description):
     if actual == expected:
@@ -250,28 +250,28 @@ def test_readiness_message_boundaries():
 
 
 def test_total_scheduled_minutes():
-    acts = create_starter_acts()
+    acts = starter_acts()
 
     check(total_scheduled_minutes(acts), 140, "total minutes for the starter acts")
     check(total_scheduled_minutes([]), 0, "total minutes for an empty list of acts")
 
 
 def test_unconfirmed_minutes_and_confirmed_count():
-    acts = create_starter_acts()
+    acts = starter_acts()
 
     check(unconfirmed_minutes(acts), 55, "unconfirmed minutes for the starter acts")
     check(count_confirmed_acts(acts), 2, "number of confirmed acts in the starter data")
 
 
 def test_find_act_index_by_name():
-    acts = create_starter_acts()
+    acts = starter_acts()
 
     check(find_act_index_by_name(acts, "Quiet Volcano"), 2, "find an act that exists")
     check(find_act_index_by_name(acts, "Test Act"), -1, "find an act that does not exist")
 
 
 def test_find_acts_for_stage():
-    acts = create_starter_acts()
+    acts = starter_acts()
 
     main_acts = find_acts_for_stage(acts, "Main")
     check(len(main_acts), 2, "two acts are booked on the Main stage")
@@ -281,7 +281,7 @@ def test_find_acts_for_stage():
 
 
 def test_confirm_act_updates_the_record():
-    acts = create_starter_acts()
+    acts = starter_acts()
 
     success, message = confirm_act(acts, "Laser Koala")
     check(success, True, "Laser Koala can be confirmed through the confirm_act function")
