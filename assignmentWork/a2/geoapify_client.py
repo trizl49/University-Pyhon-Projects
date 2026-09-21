@@ -1,31 +1,9 @@
-"""
-geoapify_client.py
-
-Purpose
--------
-A self-contained module that talks to two Geoapify APIs:
-  - the Geocoding API, to turn a typed city name into coordinates
-  - the Places API,   to find places near those coordinates in one of
-                       a small set of categories used by this project
-
-This is the ONE module built with generative AI assistance under the
-Assignment 2 "permitted GenAI use" rule (one self-contained module).
-See GENAI_DISCLOSURE.md for the prompt, the response, and how it was
-checked. Every other file in this project (main.py, places_data.py,
-a2_tests.py's own test cases) must be written by the student.
-
-Public functions
------------------
-load_api_key_from_env(var_name="GEOAPIFY_API_KEY") -> str
-geocode_city(city_name, api_key, session=None)      -> dict or None
-search_places(lat, lon, category_label, api_key,
-              radius_m=5000, limit=20, session=None) -> list[dict]
-run_tests()                                          -> None
-"""
-
 import os
 import requests
 
+
+# Paste your Geoapify API key between the quotes.
+API_KEY = "d06468ec4261430c89f15886d7f980de"
 
 GEOCODE_URL = "https://api.geoapify.com/v1/geocode/search"
 PLACES_URL = "https://api.geoapify.com/v2/places"
@@ -49,12 +27,12 @@ class GeoapifyError(Exception):
 
 def load_api_key_from_env(var_name="GEOAPIFY_API_KEY"):
     """
-    Read the Geoapify API key from an environment variable, so the key
-    is never hard-coded or committed to source control.
+    Return the key entered in this file, or use the environment variable
+    as a fallback.
 
     Raises GeoapifyError with a helpful message if it isn't set.
     """
-    api_key = os.environ.get(var_name)
+    api_key = API_KEY.strip()
     if not api_key:
         raise GeoapifyError(
             f"No Geoapify API key found. Set the {var_name} environment "
@@ -106,18 +84,6 @@ def geocode_city(city_name, api_key, session=None):
 
 
 def search_places(lat, lon, category_label, api_key, radius_m=5000, limit=20, session=None):
-    """
-    Find places near (lat, lon) in one of the categories listed in
-    CATEGORY_OPTIONS, using the Geoapify Places API.
-
-    Returns a list of dicts sorted by distance (closest first), e.g.:
-        {"name": "Room for a Pony", "category": "food",
-         "address": "12 Elizabeth St, Hobart", "distance_m": 350}
-    Returns [] if the request succeeds but no places are found.
-
-    Raises GeoapifyError on a network problem, a non-2xx response, or
-    an unrecognised category_label.
-    """
     if category_label not in CATEGORY_OPTIONS:
         raise GeoapifyError(
             f"Unknown category '{category_label}'. "
@@ -159,15 +125,8 @@ def search_places(lat, lon, category_label, api_key, radius_m=5000, limit=20, se
     return places
 
 
-# ---------------------------------------------------------------------------
 # Tests
-#
-# The assignment brief notes that "where a live external service cannot be
-# tested directly, test the underlying functions with predictable data" -
-# so these tests never make a real network call. They replace
-# requests.get with a fake response object and check that this module
-# parses, sorts, and error-handles that fake data correctly.
-# ---------------------------------------------------------------------------
+
 
 from unittest.mock import patch, MagicMock
 

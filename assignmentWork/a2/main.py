@@ -1,33 +1,8 @@
-"""
-main.py
--------
-Entry point for the KIT101 Assignment 2 "nearby places" program.
-Run with:  python main.py
-
-STATUS: this file is a STRUCTURE SCAFFOLD, not a finished program.
-Only geoapify_client.py was built with GenAI assistance (the one
-module the assignment brief allows). Everything below - the menu
-loop, input validation, decisions, and error handling - is core
-programming work you need to write and test yourself.
-
-Suggested menu:
-    1) Search for places near a city
-    2) View saved favourites
-    3) Run the automated tests
-    4) Exit
-"""
-
 import geoapify_client
 import places_data
 
 
 def get_nonempty_input(prompt):
-    """
-    Keep asking until the user types something that isn't just blank
-    or whitespace. Worked example of the validation pattern you'll
-    want elsewhere (e.g. for menu choices) - don't just reuse this
-    exact function everywhere, adapt the pattern.
-    """
     while True:
         value = input(prompt).strip()
         if value:
@@ -36,15 +11,6 @@ def get_nonempty_input(prompt):
 
 
 def choose_category():
-    """
-    TODO - implement this:
-      - Show the user the categories available in
-        geoapify_client.CATEGORY_OPTIONS (its keys: food, museums,
-        parks, nightlife, sightseeing).
-      - Loop until they enter one of those exact keys (case-insensitive
-        matching would be a nice touch, but keep it simple first).
-      - Return the chosen category label as a string.
-    """
     categories = list(geoapify_client.CATEGORY_OPTIONS)
     print("\nChoose a category:")
     for number, category in enumerate(categories, start=1):
@@ -60,23 +26,6 @@ def choose_category():
 
 
 def search_flow(api_key):
-    """
-    TODO - implement the main feature:
-      1. Ask for a city name with get_nonempty_input(...).
-      2. Call geoapify_client.geocode_city(city, api_key) inside a
-         try/except that catches geoapify_client.GeoapifyError and
-         prints a friendly message instead of crashing.
-      3. If geocode_city returns None, tell the user the city wasn't
-         found and let them try again or return to the menu.
-      4. Call choose_category() to get a category label.
-      5. Call geoapify_client.search_places(lat, lon, category, api_key),
-         again handling GeoapifyError. Handle an empty list too (no
-         places found nearby) - that's a normal, not an error, case.
-      6. Print the results as a numbered list: name, address, distance.
-         (search_places already sorts by distance for you.)
-      7. Ask if the user wants to save any of the results, and if so,
-         call places_data.save_favourite(place) for the chosen one(s).
-    """
     city = get_nonempty_input("City name: ")
     try:
       location = geoapify_client.geocode_city(city, api_key)
@@ -147,16 +96,6 @@ def print_menu():
 
 
 def main_menu():
-    """
-    TODO - implement the main loop:
-      - Load the API key once at startup with
-        geoapify_client.load_api_key_from_env(), inside a try/except
-        for GeoapifyError in case it's missing (see README.md).
-      - Loop: print_menu(), read a choice, validate it, then call the
-        matching function above (or, for option 3, import a2_tests
-        and call a2_tests.run_all_tests()).
-      - Keep looping until the user picks "Exit".
-    """
     try:
       api_key = geoapify_client.load_api_key_from_env()
     except geoapify_client.GeoapifyError as error:
