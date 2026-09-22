@@ -1,0 +1,8 @@
+James: Working on a python game, tradtional snake style game
+The most interesting thing i learnt from James was how the movement works, only the head moves using if statements
+then the body moves behind chasing the head.  The next step for James is making the snake longer while following the head.
+
+Samual: Working on a library/book searcher for places where public information is not easily accessed
+The most interesting thing i learnt from Samual was that the ammount of banned books is a lot, there are 
+many requests and queries needed.  His next step is printing out the api results and displaying them in a menu format.
+
