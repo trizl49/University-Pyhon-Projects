@@ -1,5 +1,4 @@
 import os
-
 import a2_api_data
 import a2_favourites
 
@@ -9,7 +8,6 @@ def test_category_options():
     assert "parks" in a2_api_data.CATEGORY_OPTIONS
     assert "nightlife" in a2_api_data.CATEGORY_OPTIONS
     assert "sightseeing" in a2_api_data.CATEGORY_OPTIONS
-
 
 def test_city_to_coordinates():
     lat, lon = a2_api_data.city_to_coordinates("Melbourne")
@@ -28,7 +26,6 @@ def test_search_city():
     assert "name" in first_place
     assert "address" in first_place
     assert "distance" in first_place
-
 
 def test_save_favourite():
     filename = "test_favourites.csv"
@@ -50,7 +47,6 @@ def test_save_favourite():
 
     if os.path.exists(filename):
         os.remove(filename)
-
 
 def test_load_favourites():
     filename = "test_load_favourites.csv"
@@ -74,7 +70,6 @@ def test_load_favourites():
 
     if os.path.exists(filename):
         os.remove(filename)
-
 
 def run_all_tests():
     tests = [
