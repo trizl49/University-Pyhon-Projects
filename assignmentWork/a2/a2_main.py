@@ -21,7 +21,7 @@ def get_valid_category():
 
     while True:
         print("Categories: food, parks, nightlife, sightseeing")
-        category = input("Select a category: ").strip().lower()
+        category = input("Select a category: ")
 
         if category in categories:
             return category
@@ -30,7 +30,7 @@ def get_valid_category():
 
 
 def search_location():
-    city_name = input("Enter a city: ").strip()
+    city_name = input("Enter a city: ")
     category = get_valid_category()
 
     try:
@@ -41,11 +41,11 @@ def search_location():
             print("No places found near that city.")
             return
 
-        print("\nPlaces near", city_name)
+        print("Places near", city_name)
         for i, place in enumerate(results, start=1):
             print(str(i) + ". " + place["name"] + " - " + place["address"] + " (" + str(place["distance"]) + " m)")
 
-        save_choice = input("Save one to favourites? Enter number or press Enter to skip: ").strip()
+        save_choice = input("Save one to favourites? Enter number or press Enter to skip: ")
         if save_choice == "":
             return
 
@@ -59,8 +59,6 @@ def search_location():
                 else:
                     print(place["name"] + " is already in favourites.")
 
-    except requests.exceptions.RequestException as error:
-        print("API error: " + str(error))
     except ValueError as error:
         print(error)
 
@@ -112,7 +110,7 @@ def view_saved_locations():
         print("No saved locations.")
         return
 
-    print("\nSaved locations:")
+    print("Saved locations:")
     for i, place in enumerate(favourites, start=1):
         print(str(i) + ". " + place["name"] + " - " + place["address"] + " (" + str(place["distance"]) + " m)")
 
@@ -141,5 +139,4 @@ def main():
             print("Please choose 1, 2, 3, or 4")
 
 
-if __name__ == "__main__":
-    main()
+main()

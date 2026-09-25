@@ -9,7 +9,7 @@ from urllib.request import urlopen
 GEOCODE_URL = "https://api.geoapify.com/v1/geocode/search"
 PLACES_URL = "https://api.geoapify.com/v2/places"
 
-API_KEY = "d06468ec4261430c89f15886d7f980de"
+API_KEY = ""
 
 CATAGORY_OPTIONS = {
     "food": "catering.restaurant,catering.cafe,catering.fast_food",
@@ -28,9 +28,22 @@ def city_to_coordinates (city_name):
         "apikey": API_KEY
     }
 
-def search_city (lat, lon, catagory, radius_m=5000, limit=10):
+
+def search_city(lat, lon, category, radius_m=5000, limit=10):
+    params = {
+        "categories": CATEGORY_OPTIONS.get(category, category),
+        "filter": "circle:" + str(lon) + "," + str(lat) + "," + str(radius_m),
+        "limit": limit,
+        "apiKey": API_KEY
+    }
+
+    places = []
+
 
 using this as a starter how do I request the long and lat from the api
+
+
+
 
 ## Edited AI usage
 
