@@ -2,7 +2,7 @@ import requests
 
 GEOCODE_URL = "https://api.geoapify.com/v1/geocode/search"
 PLACES_URL = "https://api.geoapify.com/v2/places"
-API_KEY = ""
+API_KEY = "c7e097cee29e4da3b032af1c0c243dd0"
 
 CATEGORY_OPTIONS = {
     "food": "catering.restaurant,catering.cafe,catering.fast_food",
