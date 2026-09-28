@@ -50,6 +50,8 @@ def search_city(lat: float, lon: float, category: str, radius_m: int = 5000, lim
     }
 
     response = requests.get(PLACES_URL, params=params)
+
+
     response.raise_for_status()
     data = response.json()
     features = data.get("features", [])
