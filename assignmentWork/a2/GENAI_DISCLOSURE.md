@@ -3,8 +3,8 @@
 22/09/2026 Claude Sonnet 5 (medium):
 
 import requests
-from urllib.error import HTTPError, URLError
-from urllib.request import urlopen
+from dataclasses import dataclass
+
 
 GEOCODE_URL = "https://api.geoapify.com/v1/geocode/search"
 PLACES_URL = "https://api.geoapify.com/v2/places"

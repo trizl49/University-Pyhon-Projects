@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 GEOCODE_URL = "https://api.geoapify.com/v1/geocode/search"
 PLACES_URL = "https://api.geoapify.com/v2/places"
-API_KEY = "c7e097cee29e4da3b032af1c0c243dd0"
+
 
 CATEGORY_OPTIONS = {
     "food": "catering.restaurant,catering.cafe,catering.fast_food",
@@ -66,3 +66,20 @@ def search_city(lat: float, lon: float, category: str, radius_m: int = 5000, lim
         places.append(place)
 
     return places
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+API_KEY = "c7e097cee29e4da3b032af1c0c243dd0"
