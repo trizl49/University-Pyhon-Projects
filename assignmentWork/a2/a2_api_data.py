@@ -1,4 +1,5 @@
 import requests
+from dataclasses import dataclass
 
 GEOCODE_URL = "https://api.geoapify.com/v1/geocode/search"
 PLACES_URL = "https://api.geoapify.com/v2/places"
@@ -12,7 +13,14 @@ CATEGORY_OPTIONS = {
 }
 
 
-def city_to_coordinates(city_name):
+@dataclass
+class Place:
+    name: str
+    address: str
+    distance: int
+
+
+def city_to_coordinates(city_name: str) -> tuple[float, float]:
     params = {
         "text": city_name,
         "type": "city",
@@ -33,7 +41,7 @@ def city_to_coordinates(city_name):
     return first_result["lat"], first_result["lon"]
 
 
-def search_city(lat, lon, category, radius_m=5000, limit=10):
+def search_city(lat: float, lon: float, category: str, radius_m: int = 5000, limit: int = 10) -> list[Place]:
     params = {
         "categories": CATEGORY_OPTIONS.get(category, category),
         "filter": "circle:" + str(lon) + "," + str(lat) + "," + str(radius_m),
@@ -46,14 +54,14 @@ def search_city(lat, lon, category, radius_m=5000, limit=10):
     data = response.json()
     features = data.get("features", [])
 
-    places = []
+    places: list[Place] = []
     for feature in features:
         props = feature.get("properties", {})
-        place = {
-            "name": props.get("name", "Unnamed place"),
-            "address": props.get("formatted", "Address unavailable"),
-            "distance": props.get("distance", 0)
-        }
+        place = Place(
+            props.get("name", "Unnamed place"),
+            props.get("formatted", "Address unavailable"),
+            int(props.get("distance", 0))
+        )
         places.append(place)
 
     return places

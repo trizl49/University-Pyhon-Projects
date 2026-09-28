@@ -1,8 +1,9 @@
 import a2_api_data as api
 import a2_favourites as favs
+from a2_api_data import Place
 
 
-def print_menu():
+def print_menu() -> None:
     print()
     print("1. Search Location")
     print("2. Saved Locations")
@@ -10,7 +11,7 @@ def print_menu():
     print("4. Quit")
 
 
-def get_valid_category():
+def get_valid_category() -> str:
     categories = list(api.CATEGORY_OPTIONS.keys())
 
     while True:
@@ -23,46 +24,47 @@ def get_valid_category():
         print("Please choose one of: food, parks, nightlife, sightseeing")
 
 
-def search_location():
+def search_location(favourites: list[Place]) -> None:
     city_name = input("Enter a city: ")
     category = get_valid_category()
 
     try:
         lat, lon = api.city_to_coordinates(city_name)
         results = api.search_city(lat, lon, category)
-
-        if not results:
-            print("No places found near that city.")
-            return
-
-        print("\nPlaces near", city_name)
-        for i, place in enumerate(results, start=1):
-            print(str(i) + ". " + place["name"] + " - " + place["address"] + " (" + str(place["distance"]) + " m)")
-
-        save_choice = input("Save one to favourites? Enter number or press Enter to skip: ")
-        if save_choice == "":
-            return
-
-        if save_choice.isdigit():
-            index = int(save_choice) - 1
-            if 0 <= index < len(results):
-                place = results[index]
-                saved = favs.save_favourite(place)
-                if saved:
-                    print("Saved: " + place["name"])
-                else:
-                    print(place["name"] + " is already in favourites.")
-
     except ValueError as error:
         print(error)
+        return
+
+    if not results:
+        print("No places found near that city.")
+        return
+
+    print("Places near", city_name)
+    for i, place in enumerate(results, start=1):
+        print(f"{i}. {place.name} - {place.address} ({place.distance} m)")
+
+    save_choice = input("Save one to favourites? Enter number or press Enter to skip: ")
+
+    if save_choice.isdigit():
+        index = int(save_choice) - 1
+
+        if 0 <= index < len(results):
+            place = results[index]
+
+            if favs.add_favourite(favourites, place):
+                favs.save_favourites(favs.FAVOURITES_FILE, favourites)
+                print("Saved: " + place.name)
+            else:
+                print(place.name + " is already in favourites.")
 
 
-def run_tests():
+def run_tests() -> None:
     import a2_tests
     a2_tests.run_all_tests()
 
 
-def main():
+def main() -> None:
+    favourites = favs.load_favourites(favs.FAVOURITES_FILE)
     choice = ""
 
     while choice != "4":
@@ -70,15 +72,16 @@ def main():
         choice = input("Choose an option: ")
 
         if choice == "1":
-            search_location()
+            search_location(favourites)
         elif choice == "2":
-            favs.view_saved_locations()
+            favs.view_saved_locations(favourites)
         elif choice == "3":
             run_tests()
         elif choice == "4":
             print("Goodbye")
         else:
             print("Please choose 1, 2, 3, or 4")
+
 
 if __name__ == "__main__":
     main()
