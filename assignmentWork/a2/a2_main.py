@@ -30,9 +30,9 @@ def choose_city_location(city_name: str) -> api.CityLocation:
     if len(locations) == 1:
         return locations[0]
 
-    print(f"I found multiple places called {city_name}:")
-    for i, location in enumerate(locations, start=1):
-        print(f"{i}. {location.label}")
+    print("I found multiple places called " + city_name + ":")
+    for i in range(len(locations)):
+        print(str(i + 1) + ". " + locations[i].label)
 
     while True:
         choice = input("Choose one of the numbers above: ")
@@ -62,8 +62,9 @@ def search_location(favourites: list[Place]) -> None:
         return
 
     print("Places near", location.label)
-    for i, place in enumerate(results, start=1):
-        print(f"{i}. {place.name} - {place.address} ({place.distance} m)")
+    for i in range(len(results)):
+        place = results[i]
+        print(str(i + 1) + ". " + place.name + " - " + place.address + " (" + str(place.distance) + " m)")
 
     save_choice = input("Save one to favourites? Enter number or press Enter to skip: ")
 
