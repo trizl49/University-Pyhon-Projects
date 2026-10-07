@@ -20,12 +20,19 @@ class Place:
     distance: int
 
 
-def city_to_coordinates(city_name: str) -> tuple[float, float]:
+@dataclass
+class CityLocation:
+    label: str
+    lat: float
+    lon: float
+
+
+def search_city_locations(city_name: str, limit: int = 5) -> list[CityLocation]:
     params = {
         "text": city_name,
         "type": "city",
         "format": "json",
-        "limit": 1,
+        "limit": limit,
         "apiKey": API_KEY
     }
 
@@ -37,14 +44,24 @@ def city_to_coordinates(city_name: str) -> tuple[float, float]:
     if not results:
         raise ValueError("No results found for city: " + city_name)
 
-    first_result = results[0]
-    return first_result["lat"], first_result["lon"]
+    locations: list[CityLocation] = []
+    for result in results:
+        label = result.get("formatted") or result.get("name") or city_name
+        locations.append(CityLocation(label, float(result["lat"]), float(result["lon"])))
+
+    return locations
+
+
+def city_to_coordinates(city_name: str) -> tuple[float, float]:
+    first_location = search_city_locations(city_name, limit=1)[0]
+    return first_location.lat, first_location.lon
 
 
 def search_city(lat: float, lon: float, category: str, radius_m: int = 5000, limit: int = 10) -> list[Place]:
     params = {
         "categories": CATEGORY_OPTIONS.get(category, category),
         "filter": "circle:" + str(lon) + "," + str(lat) + "," + str(radius_m),
+        "bias": "proximity:" + str(lon) + "," + str(lat),
         "limit": limit,
         "apiKey": API_KEY
     }
@@ -63,6 +80,7 @@ def search_city(lat: float, lon: float, category: str, radius_m: int = 5000, lim
             props.get("formatted", "Address unavailable"),
             int(props.get("distance", 0))
         )
+        
         places.append(place)
 
     return places
