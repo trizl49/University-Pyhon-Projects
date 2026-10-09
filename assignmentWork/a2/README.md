@@ -33,7 +33,7 @@ Keep all `a2_*.py` files in the same folder.
    - Copy the project's API key.
 
 4. Give the program your key in a2_api_data
-   API_KEY = ""
+   GEPAPIFY_API_KEY = ""
 
 ## Running the program
 
