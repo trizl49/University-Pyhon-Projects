@@ -24,13 +24,35 @@ def get_valid_category() -> str:
         print("Please choose one of: food, parks, nightlife, sightseeing")
 
 
+def choose_city_location(city_name: str) -> api.CityLocation:
+    locations = api.search_city_locations(city_name)
+
+    if len(locations) == 1:
+        return locations[0]
+
+    print("I found multiple places called " + city_name + ":")
+    for i in range(len(locations)):
+        print(str(i + 1) + ". " + locations[i].label)
+
+    while True:
+        choice = input("Choose one of the numbers above: ")
+
+        if choice.isdigit():
+            index = int(choice) - 1
+
+            if 0 <= index < len(locations):
+                return locations[index]
+
+        print("Please choose a valid number from the list.")
+
+
 def search_location(favourites: list[Place]) -> None:
     city_name = input("Enter a city: ")
     category = get_valid_category()
 
     try:
-        lat, lon = api.city_to_coordinates(city_name)
-        results = api.search_city(lat, lon, category)
+        location = choose_city_location(city_name)
+        results = api.search_city(location.lat, location.lon, category)
     except ValueError as error:
         print(error)
         return
@@ -39,9 +61,10 @@ def search_location(favourites: list[Place]) -> None:
         print("No places found near that city.")
         return
 
-    print("Places near", city_name)
-    for i, place in enumerate(results, start=1):
-        print(f"{i}. {place.name} - {place.address} ({place.distance} m)")
+    print("Places near", location.label)
+    for i in range(len(results)):
+        place = results[i]
+        print(str(i + 1) + ". " + place.name + " - " + place.address + " (" + str(place.distance) + " m)")
 
     save_choice = input("Save one to favourites? Enter number or press Enter to skip: ")
 

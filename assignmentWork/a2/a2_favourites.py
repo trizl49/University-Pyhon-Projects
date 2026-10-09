@@ -6,7 +6,7 @@ FAVOURITES_FILE = "favourites.csv"
 
 
 def load_favourites(filename: str) -> list[Place]:
-    favourites: list[Place] = []
+    favourites = []
 
     try:
         with open(filename, "r", newline="") as file:
@@ -14,15 +14,11 @@ def load_favourites(filename: str) -> list[Place]:
 
             for row in reader:
                 try:
-                    place = Place(
-                        row["name"],
-                        row["address"],
-                        int(row["distance"])
-                    )
+                    place = Place(row["name"], row["address"], int(row["distance"]))
                     favourites.append(place)
                 except (KeyError, ValueError):
                     print("Skipping an invalid favourite row.")
-                    
+
     except FileNotFoundError:
         print("No favourites file found. Starting with an empty list.")
 
@@ -35,7 +31,11 @@ def save_favourites(filename: str, favourites: list[Place]) -> None:
         writer.writeheader()
 
         for place in favourites:
-            writer.writerow({"name": place.name, "address": place.address, "distance": place.distance})
+            writer.writerow({
+                "name": place.name,
+                "address": place.address,
+                "distance": place.distance
+            })
 
 
 def add_favourite(favourites: list[Place], place: Place) -> bool:
@@ -53,5 +53,6 @@ def view_saved_locations(favourites: list[Place]) -> None:
         return
 
     print("Saved locations:")
-    for i, place in enumerate(favourites, start=1):
-        print(f"{i}. {place.name} - {place.address} ({place.distance} m)")
+    for i in range(len(favourites)):
+        place = favourites[i]
+        print(str(i + 1) + ". " + place.name + " - " + place.address + " (" + str(place.distance) + " m)")
